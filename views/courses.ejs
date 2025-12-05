@@ -1,0 +1,117 @@
+<!-- Page Title -->
+<div class="page-title" data-aos="fade">
+  <div class="heading">
+    <div class="container">
+      <div class="row d-flex justify-content-center text-center">
+        <div class="col-lg-8">
+          <h1>Courses</h1>
+          <p class="mb-0">
+            Explore our diverse range of expert-led training courses designed to
+            help you gain valuable skills, enhance your career, and stay ahead
+            in your industry. Whether you're looking for professional
+            development or personal growth, Mentor has the right course for you.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="breadcrumbs">
+    <div class="container">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="current">Courses</li>
+      </ol>
+    </div>
+  </nav>
+</div>
+
+<!-- End Page Title -->
+
+<!-- Courses Section -->
+<section id="courses" class="courses section">
+  <div class="container">
+    <div class="row">
+      <% courses.forEach((course, index) => { %>
+      <div
+        class="col-lg-4 col-md-6 d-flex align-items-stretch"
+        data-aos="zoom-in"
+        data-aos-delay="<%= 100 + (index % 3) * 100 %>"
+      >
+        <div class="course-item">
+          <img
+            src="assets/img/<%= course.image %>"
+            class="img-fluid"
+            alt="<%= course.title %>"
+          />
+          <div class="course-content">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <p class="category"><%= course.trainer.expertise %></p>
+              <p class="price">$<%= course.price %></p>
+            </div>
+
+            <h3>
+              <a href="/courses/<%= course.slug %>"><%= course.title %></a>
+            </h3>
+            <p class="description"><%= course.description %></p>
+            <div
+              class="trainer d-flex justify-content-between align-items-center"
+            >
+              <div class="trainer-profile d-flex align-items-center">
+                <img
+                  src="assets/img/trainers/<%= course.trainer.image %>"
+                  class="img-fluid"
+                  alt=""
+                />
+                <a href="" class="trainer-link"><%= course.trainer.name %></a>
+              </div>
+              <div class="trainer-rank d-flex align-items-center">
+                <i class="bi bi-person user-icon"></i>&nbsp;<%=
+                course.registrants.length %> &nbsp;&nbsp;
+                <i class="bi bi-heart heart-icon"></i>&nbsp;<%= course.likes %>
+              </div>
+              <div class="mt-3">
+                <%
+                const isLoggedIn = !!currentUser;
+              
+                const isRegistered =
+                  isLoggedIn &&
+                  Array.isArray(currentUser.courses) &&
+                  currentUser.courses.some(c => {
+                    const id = c?._id?.toString?.() || c.toString();
+                    return id === course._id.toString();
+                  });
+              
+                const isFull = course.registrants.length >= course.capacity;
+              %>
+                
+                <% if (isFull) { %>
+                  <button class="btn btn-secondary w-100" disabled>Course Full</button>
+                
+                <% } else if (!isLoggedIn) { %>
+                  <a href="/auth/login" class="btn btn-primary w-100">Register</a>
+                
+                <% } else if (isRegistered) { %>
+                  <form action="/courses/<%= course._id %>/unregister" method="POST">
+                    <input type="hidden" name="courseId" value="<%= course._id %>">
+                    <button class="btn btn-danger w-100">Unregister</button>
+                  </form>
+                
+                  <% } else { %>
+                    <a href="/courses/register/<%= course._id %>" class="btn btn-success w-100">Register</a>
+                  <% } %>
+                  
+              </div>
+              <div class="mt-3">
+                <% if (currentUser && currentUser.roles.includes("admin")) { %>
+                  <a href="/admin/edit-course/<%= course._id %>">Edit/Delete</a>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<!-- /Courses Section -->

@@ -1,0 +1,62 @@
+<div class="page-title" data-aos="fade">
+    <div class="heading">
+      <div class="container">
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-8">
+            <h1>Register for a Course</h1>
+            <p class="mb-0">Complete the form below to register.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="breadcrumbs">
+      <div class="container">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/courses">Courses</a></li>
+          <li class="current">Register</li>
+        </ol>
+      </div>
+    </nav>
+  </div>
+  
+  <section id="register-course" class="section">
+    <div class="container">
+      <form action="/courses/register" method="POST">
+        <div class="row gy-4">
+  
+          <div class="col-md-12">
+            <label>First Name</label>
+            <input type="text" value="<%= user.firstName %>" readonly class="form-control">
+          </div>
+  
+          <div class="col-md-12">
+            <label>Last Name</label>
+            <input type="text" value="<%= user.lastName %>" readonly class="form-control">
+          </div>
+  
+          <div class="col-md-12">
+            <label>Email</label>
+            <input type="email" value="<%= user.email %>" readonly class="form-control">
+          </div>
+  
+          <div class="col-md-12">
+            <label>Course</label>
+            <select name="courseId" class="form-control">
+              <% courses.forEach(c => { %>
+                <option value="<%= c._id %>" <%= c._id.equals(selectedCourse._id) ? "selected" : "" %> >
+                  <%= c.title %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+  
+          <div class="col-md-12 text-center">
+            <button type="submit" class="btn btn-success w-100">Register</button>
+          </div>
+  
+        </div>
+      </form>
+    </div>
+  </section>
+  

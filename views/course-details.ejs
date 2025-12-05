@@ -1,0 +1,102 @@
+<!-- Page Title -->
+<div class="page-title" data-aos="fade">
+  <div class="heading">
+    <div class="container">
+      <div class="row d-flex justify-content-center text-center">
+        <div class="col-lg-8">
+          <h1><%= course.title %></h1>
+          <p class="mb-0"><%= course.summary %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="breadcrumbs">
+    <div class="container">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li class="current"><%= course.title %></li>
+      </ol>
+    </div>
+  </nav>
+</div>
+<!-- End Page Title -->
+
+<!-- Courses Course Details Section -->
+<section id="courses-course-details" class="courses-course-details section">
+  <div class="container" data-aos="fade-up">
+    <div class="row">
+      <div class="col-lg-8">
+        <img
+          src="/assets/img/<%= course.image %>"
+          class="img-fluid"
+          alt="<%= course.title %>"
+        />
+        <h3><%= course.title %></h3>
+        <p><%= course.description %></p>
+      </div>
+      <div class="col-lg-4">
+        <div
+          class="course-info d-flex justify-content-between align-items-center"
+        >
+          <h5>Trainer</h5>
+          <p><a href="#"><%= course.trainer.name %></a></p>
+        </div>
+
+        <div
+          class="course-info d-flex justify-content-between align-items-center"
+        >
+          <h5>Course Fee</h5>
+          <p>$<%= course.price %></p>
+        </div>
+
+        <div
+          class="course-info d-flex justify-content-between align-items-center"
+        >
+          <h5>Available Seats</h5>
+          <p><%= course.capacity - course.registrants.length %></p>
+        </div>
+
+        <div
+          class="course-info d-flex justify-content-between align-items-center"
+        >
+          <h5>Schedule</h5>
+          <p>5.00 pm - 7.00 pm</p>
+        </div>
+        <div
+        class="course-info d-flex justify-content-between align-items-center"
+      >
+     
+      <%
+        const isLoggedIn = currentUser != null;
+        const isRegistered = isLoggedIn && currentUser.courses.some(c => c._id.toString() === course._id.toString());
+        const isFull = course.registrants.length >= course.capacity;
+      %>
+      <% if (isFull) { %>
+        <button class="btn btn-secondary w-100" disabled>Course Full</button>
+
+      <% } else if (!isLoggedIn) { %>
+        <a href="/auth/login" class="btn btn-primary w-100">Register</a>
+
+      <% } else if (isRegistered) { %>
+        <form action="/courses/<%= course._id %>/unregister" method="POST">
+          <input type="hidden" name="courseId" value="<%= course._id %>">
+          <button class="btn btn-danger w-100">Unregister</button>
+        </form>
+
+        <% } else { %>
+          <a href="/courses/register/<%= course._id %>" class="btn btn-success w-100">Register</a>
+        <% } %>
+      </div>
+      <div>
+        <% if (currentUser && currentUser.roles.includes("admin")) { %>
+          <a href="/admin/edit-course/<%= course._id %>" class="btn btn-warning">Edit</a>
+        <% } %>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /Courses Course Details Section -->
+
+

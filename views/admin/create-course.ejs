@@ -1,0 +1,79 @@
+<!-- Page Title -->
+<div class="page-title" data-aos="fade">
+  <div class="heading">
+    <div class="container">
+      <div class="row d-flex justify-content-center text-center">
+        <div class="col-lg-8">
+          <h1>Create Course</h1>
+          <p class="mb-0">Create a new course below.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="breadcrumbs">
+    <div class="container">
+      <ol>
+        <li><a href="/">Home</a></li>
+        <li class="current">Create Course</li>
+      </ol>
+    </div>
+  </nav>
+</div>
+<!-- End Page Title -->
+
+<!-- Course Form -->
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <form action="/admin/create-course" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" id="title" name="title" class="form-control" placeholder="Course Title" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="summary" class="form-label">Summary</label>
+          <textarea id="summary" name="summary" class="form-control" rows="2" placeholder="Brief Summary" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" name="description" class="form-control" rows="4" placeholder="Full Description" required></textarea>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="price" class="form-label">Price</label>
+            <input type="number" id="price" name="price" class="form-control" placeholder="Price" required>
+          </div>
+          <div class="col-md-6">
+            <label for="capacity" class="form-label">Capacity</label>
+            <input type="number" id="capacity" name="capacity" class="form-control" placeholder="Capacity" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="trainer" class="form-label">Trainer</label>
+          <select id="trainer" name="trainer" class="form-select" required>
+            <% trainers.forEach(t => { %>
+              <option value="<%= t._id %>"><%= t.name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="schedule" class="form-label">Schedule</label>
+          <input type="text" id="schedule" name="schedule" class="form-control" placeholder="Course Schedule">
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-label">Course Image</label>
+          <input type="file" id="image" name="image" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Create Course</button>
+      </form>
+    </div>
+  </div>
+</div>
